@@ -40,3 +40,17 @@ toc: true
 # 评论（不使用）/ comments (disabled)
 comments:
   provider: "" # [disqus|utterances|giscus]
+
+# ------------ 集合与页签默认值（Chirpy 侧边栏页签必需） ------------
+# collections & tab defaults (required by Chirpy sidebar tabs)
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: _tabs
+    values:
+      layout: page
+      permalink: /:basename/
