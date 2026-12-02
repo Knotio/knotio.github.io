@@ -1,0 +1,7 @@
+# Jekyll 本地构建产物 / local build artifacts
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# 本地依赖锁文件（GitHub Pages 构建时自动解析）/ local dependency lock
+Gemfile.lock

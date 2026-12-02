@@ -1,0 +1,9 @@
+# Knotio GitHub Pages 站点配置 / Jekyll site configuration
+title: Knotio
+description: 统一 AI 网关 · Unified AI Gateway
+lang: zh
+theme: jekyll-theme-cayman
+
+# 多语言约定 / Multi-language convention
+# 默认语言（根目录）为简体中文；其他语言放在 /<lang>/ 目录，例如 /en/。
+# Default language (root) is Simplified Chinese; other languages live in /<lang>/, e.g. /en/.
