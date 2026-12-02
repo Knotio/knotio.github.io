@@ -2,6 +2,7 @@
 title: Home
 order: 1
 permalink: /en/
+show_title: false
 lang: en
 ---
 

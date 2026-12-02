@@ -40,6 +40,9 @@ avatar: /assets/img/avatar.png
 github_username: Knotio
 github_repo: knotio
 
+# 站点源码仓库（用于「编辑本页」链接）/ site source repo for edit links
+source_repo: Knotio/knotio.github.io
+
 # 默认布局与语言 / default layout & language
 # 说明：任意 .md 文件只需写 title / order / permalink，即可自动获得页面布局，
 #       并出现在对应语言的侧边栏导航中（order 用于排序）。

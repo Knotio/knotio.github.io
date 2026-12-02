@@ -2,6 +2,7 @@
 title: 首页 / Home
 order: 1
 permalink: /
+show_title: false
 ---
 
 <div class="hero">

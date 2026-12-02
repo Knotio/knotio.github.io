@@ -20,74 +20,105 @@
     });
   }
 
-  // 目录生成 / table of contents generation
+  // 目录生成（h2/h3 层级编号）/ table of contents generation
   function initToc() {
     var nav = document.getElementById("toc");
-    var container = document.querySelector(".toc-sidebar");
-    if (!nav || !container) {
+    if (!nav) {
       return;
     }
 
-    var headings = document.querySelectorAll(".card h2, .card h3");
+    var headings = document.querySelectorAll(".post-card > h2, .post-card > h3");
     if (headings.length === 0) {
-      container.style.display = "none";
+      var card = nav.parentNode;
+      if (card) {
+        card.style.display = "none";
+      }
       return;
     }
 
-    var list = document.createElement("ol");
+    var list = document.createElement("ul");
     list.className = "toc-list";
-    var count = 0;
+    var h2Count = 0;
+    var h3Count = 0;
+    var autoId = 0;
 
     Array.prototype.forEach.call(headings, function (heading) {
-      // 中文标题无自动 id，补一个稳定 id / generate stable id for non-ASCII headings
+      // 中文标题可能没有自动 id，补一个稳定 id / ensure a stable id exists
       if (!heading.id) {
-        heading.id = "toc-" + (++count);
+        heading.id = "toc-" + (++autoId);
       }
+
+      var number;
+      if (heading.tagName === "H2") {
+        h2Count += 1;
+        h3Count = 0;
+        number = h2Count + ".";
+      } else {
+        h3Count += 1;
+        number = h2Count + "." + h3Count + ".";
+      }
+
       var item = document.createElement("li");
-      item.className =
-        "toc-item toc-level-" + heading.tagName.charAt(1).toLowerCase();
+      item.className = "toc-item toc-level-" + heading.tagName.charAt(1);
       var link = document.createElement("a");
       link.href = "#" + heading.id;
-      link.textContent = heading.textContent;
+      link.textContent = number + " " + heading.textContent.trim();
       item.appendChild(link);
       list.appendChild(item);
     });
 
     nav.appendChild(list);
 
-    var links = document.querySelectorAll("#toc a");
+    var links = nav.querySelectorAll("a");
+
+    // 滚动监听：高亮当前章节 / scrollspy highlighting
     function onScroll() {
-      var currentId = "";
-      Array.prototype.forEach.call(headings, function (h) {
-        if (h.getBoundingClientRect().top <= 120) {
-          currentId = h.id;
+      var current = null;
+      Array.prototype.forEach.call(headings, function (heading) {
+        if (heading.getBoundingClientRect().top <= 130) {
+          current = heading;
         }
       });
+      var atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        current = headings[headings.length - 1];
+      }
       Array.prototype.forEach.call(links, function (link) {
-        var isActive = link.getAttribute("href") === "#" + currentId;
+        var isActive =
+          current !== null && link.getAttribute("href") === "#" + current.id;
         link.parentNode.classList.toggle("active", isActive);
       });
     }
+
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 
-  // 返回顶部 / back to top
+  // 返回顶部（附带滚动百分比）/ back to top with scroll percent
   function initBackToTop() {
     var btn = document.getElementById("back-to-top");
     if (!btn) {
       return;
     }
-    window.addEventListener(
-      "scroll",
-      function () {
-        btn.classList.toggle("show", window.scrollY > 300);
-      },
-      { passive: true }
-    );
+    var percentEl = document.getElementById("scroll-percent");
+
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var percent = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
+      if (percentEl) {
+        percentEl.textContent = percent + "%";
+      }
+      btn.classList.toggle("show", window.scrollY > 100);
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     btn.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    update();
   }
 
   // Mermaid 渲染 / mermaid rendering
