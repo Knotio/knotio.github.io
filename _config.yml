@@ -1,9 +1,42 @@
-# Knotio GitHub Pages 站点配置 / Jekyll site configuration
-title: Knotio
-description: 统一 AI 网关 · Unified AI Gateway
-lang: zh
-theme: jekyll-theme-cayman
+# 导入主题 / import the theme
+theme: jekyll-theme-chirpy
 
-# 多语言约定 / Multi-language convention
-# 默认语言（根目录）为简体中文；其他语言放在 /<lang>/ 目录，例如 /en/。
-# Default language (root) is Simplified Chinese; other languages live in /<lang>/, e.g. /en/.
+# 站点语言（简体中文，Chirpy 内置 locale 为 zh-CN）/ site language
+lang: zh-CN
+
+# 时区 / timezone
+timezone: Asia/Shanghai
+
+# 站点信息 / site info
+title: Knotio
+tagline: 统一 AI 网关 · Unified AI Gateway
+description: >-
+  Knotio 是一个统一 AI 网关（AI Gateway），核心是「桥（Bridge）」与
+  「自适应算法（Adaptive Algorithm）」，桥接多协议入口与多上游 LLM 提供商。
+
+# 站点地址 / site url
+url: "https://knotio.github.io"
+
+# GitHub 用户名（组织）/ GitHub username (organization)
+github:
+  username: Knotio
+
+# 社交信息 / social
+social:
+  name: Knotio
+  email: # 留空则不展示 / leave empty to hide
+  links:
+    - https://github.com/Knotio/knotio
+
+# 主题模式：light | dark | 留空 = 跟随系统 / theme mode: empty = follow system
+theme_mode:   # [light|dark]
+
+# 头像（留空则不展示）/ avatar (empty to hide)
+avatar:
+
+# 目录 / table of contents
+toc: true
+
+# 评论（不使用）/ comments (disabled)
+comments:
+  provider: "" # [disqus|utterances|giscus]
