@@ -1,6 +1,18 @@
 # 导入主题 / import the theme
 theme: jekyll-theme-chirpy
 
+# Markdown 处理器（GitHub Pages 默认 kramdown + GFM 输入 + rouge 高亮）
+# Markdown processor (GitHub Pages default: kramdown + GFM input + rouge highlighting)
+markdown: kramdown
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_backlink: "&#8617;&#xfe0e;"
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
 # 站点语言（简体中文，Chirpy 内置 locale 为 zh-CN）/ site language
 lang: zh-CN
 
