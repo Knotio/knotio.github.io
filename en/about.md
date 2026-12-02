@@ -3,6 +3,7 @@ layout: page
 title: About
 lang: en
 permalink: /en/about/
+mermaid: true
 ---
 
 [简体中文](/about/) · English
@@ -25,3 +26,44 @@ Knotio is a unified AI Gateway whose core is the "**Bridge**" and the "**Adaptiv
 5. **Self-update and plugin update**: ed25519 signature verification for the main binary; SHA256 integrity check for plugins (third-party plugins are unsigned).
 6. **Cross-platform tray**: `ldtray` loads the platform library at runtime and degrades to headless without a GUI environment.
 7. **Single app + WEB config**: release embeds static files; dev/debug reads from disk with hot reload.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph ingress["Ingress protocol entry layer (no framework coupling)"]
+        I1[chat_completions]
+        I2[responses]
+        I3[anthropic]
+        I4[gemini]
+    end
+    subgraph service["Service core layer (abstracted capabilities)"]
+        S1[RoutingDecisionEngine]
+        S2[Scorer]
+        S3[QualityTracker / RoutingEvent]
+        S4[Session affinity + conversation cache]
+        S5[catalog / bootstrap / chat]
+    end
+    subgraph runtime["Runtime"]
+        P1[Plugin Host Extism]
+        P2[Upstream Proxy reqwest+rustls]
+        P3[WASM plugin guest]
+    end
+    subgraph infra["Infrastructure (three business stores + vault)"]
+        D1[(SQLite fact source)]
+        D2[(SurrealKV hot cache)]
+        D3[(LanceDB vector memory)]
+        D4[(Vault AES-GCM)]
+    end
+
+    ingress -->|Canonical model| service
+    service --> P1
+    service --> P2
+    P1 <-->|rkyv boundary| P3
+    service --> D1
+    service --> D2
+    service -.async write.-> D3
+    service --> D4
+```
+
+**Core invariant**: every protocol entry point normalizes the request into a `CanonicalRequest`; scheduling and execution happen on the Canonical abstraction, then map back into the corresponding protocol event. **Adding a protocol or scheduling strategy never touches the core pipeline.**
