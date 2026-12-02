@@ -14,12 +14,15 @@
 
 ```text
 docs/
-  _config.yml       Jekyll 配置（含主题与站点信息）
-  Gemfile           本地预览依赖（github-pages gem）
-  index.md          首页（简体中文，默认语言）
+  _config.yml           Jekyll 配置（含主题与站点信息）
+  Gemfile               本地预览依赖（github-pages gem）
+  index.md              首页（简体中文，默认语言）
   en/
-    index.md        English homepage
-  README.md         本说明文件
+    index.md            English homepage
+  _layouts/
+    default.html        站点布局（含主题切换按钮与脚本）
+  assets/css/style.scss 主题定制（CSS 变量 + 深/浅色覆盖）
+  README.md             本说明文件
 ```
 
 ## 多语言约定
@@ -27,6 +30,12 @@ docs/
 - 默认语言（根目录）为**简体中文**。
 - 其他语言按目录划分：`/<lang>/`，例如 `/en/`（英语）。
 - 新增语言：新建对应目录（如 `/ja/`）并放置 `index.md`，在页面顶部维护语言切换链接即可。
+
+## 主题（深色 / 浅色）
+
+- 支持深色与浅色主题，默认**跟随系统**（`prefers-color-scheme`）。
+- 点击右上角切换按钮后，选择会写入 cookie（`knotio-theme`，有效期 1 年），之后优先使用用户选择。
+- 实现位于 `_layouts/default.html`（切换逻辑）与 `assets/css/style.scss`（颜色变量与覆盖）。
 
 ## 本地预览
 

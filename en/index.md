@@ -1,4 +1,5 @@
 ---
+layout: default
 title: Knotio
 lang: en
 ---
