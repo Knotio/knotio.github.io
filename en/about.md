@@ -1,9 +1,9 @@
 ---
-layout: page
 title: About
-lang: en
+order: 2
 permalink: /en/about/
 mermaid: true
+lang: en
 ---
 
 [简体中文](/about/) · English
@@ -18,52 +18,6 @@ Knotio is a unified AI Gateway whose core is the "**Bridge**" and the "**Adaptiv
 - **Delivery**: a single application; release embeds the WEB UI, and all configuration is done through the WEB interface. Target platforms: Windows / Linux / macOS.
 
 ## Core capabilities
-
-<style>
-.capability-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0;
-}
-.capability-card {
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.22);
-  border-left: 3px solid #58a6ff;
-  border-radius: 0.75rem;
-  padding: 1rem 1.1rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.capability-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-}
-.capability-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
-  line-height: 1.4;
-}
-.capability-card p {
-  margin: 0;
-  font-size: 0.9rem;
-}
-.cap-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 0.4rem;
-  background: #58a6ff;
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-</style>
 
 <div class="capability-grid">
   <div class="capability-card">

@@ -1,0 +1,371 @@
+/* ============================================================
+   NexT 风格主题 / NexT-style theme
+   自定义 Jekyll 主题，兼容 GitHub Pages 原生 Jekyll（kramdown + rouge）
+   ============================================================ */
+
+:root {
+  --body-bg: #f4f5f7;
+  --card-bg: #ffffff;
+  --text: #333333;
+  --muted: #999999;
+  --heading: #222222;
+  --link: #222222;
+  --link-hover: #58a6ff;
+  --accent: #58a6ff;
+  --accent-contrast: #ffffff;
+  --border: #e8e8e8;
+  --code-bg: #f6f8fa;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sidebar-bg: #222222;
+}
+
+html[data-theme="dark"] {
+  --body-bg: #1b1b1b;
+  --card-bg: #262626;
+  --text: #cccccc;
+  --muted: #8a8a8a;
+  --heading: #e6e6e6;
+  --link: #e6e6e6;
+  --link-hover: #58a6ff;
+  --accent: #58a6ff;
+  --accent-contrast: #ffffff;
+  --border: #333333;
+  --code-bg: #2d2d2d;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --sidebar-bg: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--body-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+/* ---- 侧边栏 / sidebar ---- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar-bg);
+  color: #eeeeee;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.site-meta {
+  text-align: center;
+  padding: 2.25rem 1rem 1.25rem;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.site-title {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.site-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #aaaaaa;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.5rem 1rem;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  color: #cccccc;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.site-nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.site-nav a.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.site-sidebar-footer {
+  margin-top: auto;
+  padding: 1.25rem 1rem 1.5rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+  color: #999999;
+}
+
+.site-sidebar-footer a {
+  color: #cccccc;
+  margin: 0 0.2rem;
+}
+
+.site-sidebar-footer a:hover {
+  color: #ffffff;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: #cccccc;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* ---- 主内容 / main ---- */
+.main {
+  margin-left: 280px;
+  padding: 2rem;
+  max-width: 1000px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---- 排版 / typography ---- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 0.75rem;
+  margin: 2rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+p {
+  margin: 0.9rem 0;
+}
+
+code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.12em 0.4em;
+  font-family: "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+
+/* ---- 核心能力卡片 / capability cards ---- */
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.capability-card {
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.capability-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.capability-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.cap-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---- mermaid ---- */
+.mermaid-render {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.mermaid-render svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- 页脚 / footer ---- */
+.footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 0.5rem 0 1rem;
+}
+
+.footer a {
+  color: var(--muted);
+}
+
+.footer a:hover {
+  color: var(--link-hover);
+}
+
+/* ---- 响应式 / responsive ---- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+  }
+
+  .site-meta {
+    padding: 1.5rem 1rem 0.75rem;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .site-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+  }
+
+  .site-sidebar-footer {
+    margin-top: 0;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+  }
+}

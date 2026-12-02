@@ -1,0 +1,37 @@
+{% assign site_pages = site.pages | sort: "order" %}
+<div class="site-meta">
+  <img class="avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.title }} avatar" />
+  <h1 class="site-title">{{ site.title }}</h1>
+  <p class="site-subtitle">{{ site.tagline }}</p>
+  <button id="theme-toggle" class="theme-toggle" type="button">🌓 主题 / Theme</button>
+</div>
+
+<nav class="site-nav">
+  {% assign page_lang = page.lang | default: site.lang %}
+  {% assign current_url = page.url | remove: "index.html" %}
+  {% for p in site_pages %}
+    {% assign p_lang = p.lang | default: site.lang %}
+    {% if p_lang == page_lang and p.title and p.title != "" and p.order %}
+      {% assign nav_url = p.url | remove: "index.html" %}
+      {% if nav_url == "" %}{% assign nav_url = "/" %}{% endif %}
+      {% if nav_url == current_url %}
+        <a class="active" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {% else %}
+        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</nav>
+
+<div class="site-sidebar-footer">
+  <div>
+    {% if page_lang == "en" %}
+      <a href="{{ '/' | relative_url }}">中文</a>
+    {% else %}
+      <a href="{{ '/en/' | relative_url }}">English</a>
+    {% endif %}
+  </div>
+  <div>
+    <a href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>

@@ -1,23 +1,8 @@
-# 导入主题 / import the theme
-theme: jekyll-theme-chirpy
-
-# Markdown 处理器（GitHub Pages 默认 kramdown + GFM 输入 + rouge 高亮）
-# Markdown processor (GitHub Pages default: kramdown + GFM input + rouge highlighting)
-markdown: kramdown
-
-kramdown:
-  input: GFM
-  hard_wrap: false
-  auto_ids: true
-  footnote_backlink: "&#8617;&#xfe0e;"
-  math_engine: mathjax
-  syntax_highlighter: rouge
-
-# 站点语言（简体中文，Chirpy 内置 locale 为 zh-CN）/ site language
-lang: zh-CN
-
-# 时区 / timezone
-timezone: Asia/Shanghai
+# ---------------------------------------------------------------------------
+# Knotio GitHub Pages 站点配置 / site configuration
+# 兼容 GitHub Pages 原生 Jekyll（kramdown + rouge），自定义 NexT 风格主题。
+# Compatible with native GitHub Pages Jekyll (kramdown + rouge), custom NexT-style theme.
+# ---------------------------------------------------------------------------
 
 # 站点信息 / site info
 title: Knotio
@@ -26,43 +11,47 @@ description: >-
   Knotio 是一个统一 AI 网关（AI Gateway），核心是「桥（Bridge）」与
   「自适应算法（Adaptive Algorithm）」，桥接多协议入口与多上游 LLM 提供商。
 
-# 站点地址 / site url
+# 站点地址（组织站点部署在根路径）/ site url (org site deployed at root)
 url: "https://knotio.github.io"
+baseurl: ""
 
-# GitHub 用户名（组织）/ GitHub username (organization)
-github:
-  username: Knotio
+# 站点语言与时区 / site language & timezone
+lang: zh-CN
+timezone: Asia/Shanghai
 
-# 社交信息 / social
-social:
-  name: Knotio
-  email: # 留空则不展示 / leave empty to hide
-  links:
-    - https://github.com/Knotio/knotio
+# Markdown 处理器（GitHub Pages 默认 kramdown + GFM + rouge）
+# Markdown processor (GitHub Pages default: kramdown + GFM + rouge)
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
 
-# 主题模式：light | dark | 留空 = 跟随系统 / theme mode: empty = follow system
-theme_mode:   # [light|dark]
+# GitHub Pages 白名单插件 / whitelisted plugins
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
 
 # 头像 / avatar
 avatar: /assets/img/avatar.png
 
-# 目录 / table of contents
-toc: true
+# GitHub 信息 / GitHub info
+github_username: Knotio
+github_repo: knotio
 
-# 评论（不使用）/ comments (disabled)
-comments:
-  provider: "" # [disqus|utterances|giscus]
-
-# ------------ 集合与页签默认值（Chirpy 侧边栏页签必需） ------------
-# collections & tab defaults (required by Chirpy sidebar tabs)
-collections:
-  tabs:
-    output: true
-    sort_by: order
-
+# 默认布局与语言 / default layout & language
+# 说明：任意 .md 文件只需写 title / order / permalink，即可自动获得页面布局，
+#       并出现在对应语言的侧边栏导航中（order 用于排序）。
+# Note: any .md file only needs title / order / permalink to get a page layout
+#       and appear in the sidebar navigation of its language (order controls sorting).
 defaults:
   - scope:
-      path: _tabs
+      path: ""
     values:
       layout: page
-      permalink: /:basename/
+      lang: zh-CN
+  - scope:
+      path: "en"
+    values:
+      lang: en

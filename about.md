@@ -1,7 +1,7 @@
 ---
 title: 关于 / About
-icon: fas fa-info-circle
-order: 1
+order: 2
+permalink: /about/
 mermaid: true
 ---
 
@@ -17,52 +17,6 @@ Knotio 是一个统一 AI 网关（AI Gateway），核心是「**桥（Bridge）
 - **交付形态**：单应用，release 内嵌 WEB UI，配置完全基于 WEB 界面。目标平台 Windows / Linux / macOS。
 
 ## 核心能力
-
-<style>
-.capability-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0;
-}
-.capability-card {
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.22);
-  border-left: 3px solid #58a6ff;
-  border-radius: 0.75rem;
-  padding: 1rem 1.1rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.capability-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-}
-.capability-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
-  line-height: 1.4;
-}
-.capability-card p {
-  margin: 0;
-  font-size: 0.9rem;
-}
-.cap-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 0.4rem;
-  background: #58a6ff;
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-</style>
 
 <div class="capability-grid">
   <div class="capability-card">

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}" data-theme="light">
+  <head>
+    {% include head.html %}
+  </head>
+  <body>
+    <aside class="sidebar">
+      {% include sidebar.html %}
+    </aside>
+
+    <main class="main">
+      {{ content }}
+      {% include footer.html %}
+    </main>
+
+    {% if page.mermaid %}
+      <script
+        type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"
+      ></script>
+    {% endif %}
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  </body>
+</html>
