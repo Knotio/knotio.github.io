@@ -31,8 +31,8 @@ social:
 # 主题模式：light | dark | 留空 = 跟随系统 / theme mode: empty = follow system
 theme_mode:   # [light|dark]
 
-# 头像（留空则不展示）/ avatar (empty to hide)
-avatar:
+# 头像 / avatar
+avatar: /assets/img/avatar.png
 
 # 目录 / table of contents
 toc: true

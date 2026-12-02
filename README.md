@@ -2,6 +2,10 @@
 
 本仓库是 Knotio 组织的 GitHub Pages 站点（组织站点），基于 Jekyll 构建，作为项目的 Pages 目录独立管理。
 
+> 本目录位于主仓库 `Knotio/knotio` 的工作区内，但自身是**独立 git 仓库**（`docs/.git`，
+> 远程 `https://github.com/Knotio/knotio.github.io.git`）的本地工作副本。
+> 主仓库 `.gitignore` 已忽略 `docs/`，因此本目录**不随主仓库提交**，也不在主仓库 PR 中维护。
+
 - 站点地址：`https://knotio.github.io/`
 - 仓库地址：`https://github.com/Knotio/knotio.github.io.git`
 
