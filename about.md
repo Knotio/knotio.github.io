@@ -3,6 +3,7 @@ title: 关于 / About
 order: 2
 permalink: /about/
 mermaid: true
+toc: true
 ---
 
 [English](/en/about/) · 简体中文

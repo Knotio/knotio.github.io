@@ -4,11 +4,19 @@ order: 1
 permalink: /
 ---
 
-# Knotio
-
-[English](/en/) · 简体中文
-
-Knotio 是一个统一 AI 网关（AI Gateway），核心是「**桥（Bridge）**」与「**自适应算法（Adaptive Algorithm）**」：桥接多协议入口与多上游 LLM 提供商，并按策略自适应调度。
+<div class="hero">
+  <h1 class="hero-title">Knotio</h1>
+  <p class="hero-tagline">统一 AI 网关 · Unified AI Gateway</p>
+  <p class="hero-desc">
+    Knotio 是一个统一 AI 网关（AI Gateway），核心是「<strong>桥（Bridge）</strong>」与
+    「<strong>自适应算法（Adaptive Algorithm）</strong>」：桥接多协议入口与多上游 LLM 提供商，并按策略自适应调度。
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="https://github.com/Knotio/knotio" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="/about/">关于 / About</a>
+    <a class="btn" href="/en/">English</a>
+  </div>
+</div>
 
 ## 核心能力
 

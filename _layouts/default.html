@@ -8,10 +8,28 @@
       {% include sidebar.html %}
     </aside>
 
-    <main class="main">
-      {{ content }}
-      {% include footer.html %}
-    </main>
+    <div class="main-inner">
+      <main class="main">
+        {{ content }}
+        {% include footer.html %}
+      </main>
+
+      {% if page.toc %}
+        <aside class="toc-sidebar">
+          <div class="toc-header">目录 / TOC</div>
+          <nav id="toc" class="toc" aria-label="目录"></nav>
+        </aside>
+      {% endif %}
+    </div>
+
+    <button
+      id="back-to-top"
+      class="back-to-top"
+      type="button"
+      aria-label="返回顶部 / Back to top"
+    >
+      ↑
+    </button>
 
     {% if page.mermaid %}
       <script

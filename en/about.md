@@ -3,6 +3,7 @@ title: About
 order: 2
 permalink: /en/about/
 mermaid: true
+toc: true
 lang: en
 ---
 

@@ -5,11 +5,19 @@ permalink: /en/
 lang: en
 ---
 
-# Knotio
-
-[简体中文](/) · English
-
-Knotio is a unified AI Gateway built around a **Bridge** and an **Adaptive Algorithm**, bridging multi-protocol entry points to multiple upstream LLM providers.
+<div class="hero">
+  <h1 class="hero-title">Knotio</h1>
+  <p class="hero-tagline">Unified AI Gateway</p>
+  <p class="hero-desc">
+    Knotio is a unified AI Gateway built around a <strong>Bridge</strong> and an
+    <strong>Adaptive Algorithm</strong>, bridging multi-protocol entry points to multiple upstream LLM providers.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="https://github.com/Knotio/knotio" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="/en/about/">About</a>
+    <a class="btn" href="/">简体中文</a>
+  </div>
+</div>
 
 ## Core capabilities
 
