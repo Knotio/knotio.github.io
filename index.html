@@ -9,21 +9,24 @@ lang: zh-CN
 
   <p><a href="/en/">English</a> · 简体中文</p>
 
-  <p>Knotio 是一个统一 AI 网关（AI Gateway），核心是「<strong>桥（Bridge）</strong>」与「<strong>自适应算法（Adaptive Algorithm）</strong>」。</p>
+  <p>Knotio 是一个统一 AI 网关（AI Gateway），核心是「<strong>桥（Bridge）</strong>」与「<strong>自适应算法（Adaptive Algorithm）</strong>」：桥接多协议入口与多上游 LLM 提供商，并按策略自适应调度。</p>
 
   <h2>核心能力</h2>
 
   <ol>
-    <li><strong>四协议桥接</strong>：OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini generateContent。</li>
-    <li><strong>自适应路由</strong>：priority / weighted / round-robin / quota-weighted 四策略调度，结合健康度与配额反馈。</li>
-    <li><strong>WASM 插件</strong>：Extism 宿主，单插件可注册多个上游提供商。</li>
-    <li><strong>零拷贝序列化</strong>：跨边界数据与 WEB UI 帧统一 rkyv。</li>
-    <li><strong>全平台托盘</strong>：ldtray 运行时加载，无 GUI 环境降级 headless。</li>
+    <li><strong>四协议桥接</strong>：OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini <code>generateContent</code> 统一归一化为 <code>CanonicalRequest</code>。</li>
+    <li><strong>自适应路由</strong>：<code>priority / weighted / round-robin / quota-weighted</code> 四策略调度，结合健康度/配额反馈、冷却降级与模型前缀改写。</li>
+    <li><strong>WASM 插件</strong>：Extism 宿主，自动扫描/热注册，单插件可注册多个上游 Provider，宏生成 schema，统一存储/网络/IO。</li>
+    <li><strong>零拷贝序列化</strong>：跨边界数据与 WEB UI 帧统一 rkyv，WS 帧协议显式定义。</li>
+    <li><strong>自更新与插件更新</strong>：主程序 ed25519 签名校验；插件 SHA256 完整性校验（第三方免签名）。</li>
+    <li><strong>全平台托盘</strong>：<code>ldtray</code> 运行时加载平台库，无 GUI 环境降级 headless。</li>
+    <li><strong>单应用 + WEB 配置</strong>：release 内嵌静态文件，dev/debug 读盘热更新。</li>
   </ol>
 
   <h2>相关链接</h2>
 
   <ul>
     <li>项目仓库：<a href="https://github.com/Knotio/knotio">Knotio/knotio</a></li>
+    <li>关于本项目：<a href="/about/">关于 / About</a></li>
   </ul>
 </div>

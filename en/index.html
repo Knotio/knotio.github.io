@@ -9,21 +9,24 @@ lang: en
 
   <p><a href="/">简体中文</a> · English</p>
 
-  <p>Knotio is a unified AI Gateway built around a <strong>Bridge</strong> and an <strong>Adaptive Algorithm</strong>.</p>
+  <p>Knotio is a unified AI Gateway built around a <strong>Bridge</strong> and an <strong>Adaptive Algorithm</strong>, bridging multi-protocol entry points to multiple upstream LLM providers.</p>
 
   <h2>Core capabilities</h2>
 
   <ol>
-    <li><strong>Four-protocol bridge</strong>: OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini generateContent.</li>
-    <li><strong>Adaptive routing</strong>: priority / weighted / round-robin / quota-weighted scheduling with health and quota feedback.</li>
-    <li><strong>WASM plugins</strong>: Extism host; a single plugin can register multiple upstream providers.</li>
-    <li><strong>Zero-copy serialization</strong>: rkyv across boundaries and WEB UI frames.</li>
-    <li><strong>Cross-platform tray</strong>: ldtray runtime with headless fallback.</li>
+    <li><strong>Four-protocol bridging</strong>: OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini <code>generateContent</code>, all normalized into a <code>CanonicalRequest</code>.</li>
+    <li><strong>Adaptive routing</strong>: <code>priority / weighted / round-robin / quota-weighted</code> scheduling with health/quota feedback, cooldown degradation, and model prefix rewriting.</li>
+    <li><strong>WASM plugins</strong>: Extism host with auto-scan/hot-registration; one plugin can register multiple upstream providers, with macro-generated schema and unified storage/network/IO.</li>
+    <li><strong>Zero-copy serialization</strong>: rkyv for cross-boundary data and WEB UI frames, with an explicitly defined WS frame protocol.</li>
+    <li><strong>Self-update and plugin update</strong>: ed25519 signature verification for the main binary; SHA256 integrity check for plugins (third-party plugins are unsigned).</li>
+    <li><strong>Cross-platform tray</strong>: <code>ldtray</code> loads the platform library at runtime and degrades to headless without a GUI environment.</li>
+    <li><strong>Single app + WEB config</strong>: release embeds static files; dev/debug reads from disk with hot reload.</li>
   </ol>
 
   <h2>Links</h2>
 
   <ul>
     <li>Repository: <a href="https://github.com/Knotio/knotio">Knotio/knotio</a></li>
+    <li>About: <a href="/en/about/">About</a></li>
   </ul>
 </div>
